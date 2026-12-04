@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tentang Kriptografi | Stream XOR{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Tentang Kriptografi Stream XOR</h2>
+    <p class="text-secondary">
+        Mengenal metode enkripsi yang digunakan dalam aplikasi.
+    </p>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold">1. Pengertian Kriptografi</h4>
+
+    <p>
+        Kriptografi merupakan teknik untuk melindungi informasi
+        dengan mengubah data asli menjadi bentuk yang tidak dapat
+        dibaca secara langsung tanpa proses dekripsi.
+    </p>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold">2. Stream Cipher</h4>
+
+    <p>
+        Stream Cipher merupakan metode kriptografi simetris
+        yang mengenkripsi data secara berurutan menggunakan
+        aliran kunci atau keystream.
+    </p>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold">3. Operasi XOR</h4>
+
+    <p>
+        XOR (Exclusive OR) merupakan operasi logika yang
+        menghasilkan nilai 1 apabila kedua bit berbeda,
+        dan menghasilkan 0 apabila kedua bit sama.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>Bit A</th>
+                    <th>Bit B</th>
+                    <th>Hasil XOR</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td></tr>
+                <tr><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold">4. Rumus Kriptografi</h4>
+
+    <div class="bg-light p-3 rounded mb-3 text-center">
+        <h4>C = P XOR K</h4>
+        <p class="text-secondary mb-0">
+            Rumus Enkripsi
+        </p>
+    </div>
+
+    <div class="bg-light p-3 rounded text-center">
+        <h4>P = C XOR K</h4>
+        <p class="text-secondary mb-0">
+            Rumus Dekripsi
+        </p>
+    </div>
+
+    <p class="mt-3">
+        P = Plaintext (data asli)<br>
+        K = Keystream (aliran kunci)<br>
+        C = Ciphertext (data terenkripsi)
+    </p>
+</div>
+
+<div class="card p-4 mb-4">
+    <h4 class="fw-bold">5. Tahapan Enkripsi pada Aplikasi</h4>
+
+    <ol>
+        <li>Pengguna memasukkan data mahasiswa.</li>
+        <li>Data diubah menjadi format byte.</li>
+        <li>Aplikasi membuat nonce acak.</li>
+        <li>SHA-256 digunakan untuk membentuk keystream.</li>
+        <li>Plaintext diproses dengan operasi XOR.</li>
+        <li>Hasil enkripsi disimpan ke database MySQL.</li>
+        <li>Data didekripsi kembali saat ditampilkan.</li>
+    </ol>
+</div>
+
+<div class="alert alert-info">
+    <strong>Kesimpulan:</strong>
+    Algoritma Stream XOR pada aplikasi ini digunakan untuk
+    menyimulasikan perlindungan data mahasiswa sebelum
+    disimpan ke dalam database.
+</div>
+
+<a href="/" class="btn btn-secondary">
+    Kembali ke Dashboard
+</a>
+
+{% endblock %}

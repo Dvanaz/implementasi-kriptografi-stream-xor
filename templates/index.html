@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - STREAM XOR{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold">Dashboard Mahasiswa</h2>
+    <p class="text-secondary">
+        Sistem pengelolaan data mahasiswa dengan enkripsi Stream XOR.
+    </p>
+</div>
+
+<!-- Statistik -->
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Total Mahasiswa</div>
+                    <div class="stat-value">
+                        {{ total_data }}
+                    </div>
+                </div>
+                <div class="stat-icon">🎓</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-title">Metode Kriptografi</div>
+                    <div class="stat-value">Stream XOR</div>
+                </div>
+                <div class="stat-icon">🔐</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Tabel Mahasiswa -->
+<div class="content-card">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Data Mahasiswa</h3>
+            <p class="text-secondary mb-0">
+                Daftar data mahasiswa yang tersimpan.
+            </p>
+        </div>
+
+        <a href="{{ url_for('tambah') }}" class="btn btn-primary">
+            + Tambah Data
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>NIM</th>
+                    <th>Email</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for m in mahasiswa %}
+
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.nama }}</td>
+                    <td>{{ m.nim }}</td>
+                    <td>{{ m.email }}</td>
+
+                    <td>
+                        <div class="d-flex gap-2 flex-wrap">
+
+                            <a href="{{ url_for('edit', id=m.id) }}"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form action="{{ url_for('hapus', id=m.id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Hapus
+                                </button>
+
+                            </form>
+
+                            <a href="/enkripsi/{{ m.id }}"
+                               class="btn btn-info btn-sm text-white">
+                                Lihat XOR
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="text-center text-secondary py-4">
+                        Belum ada data mahasiswa.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Informasi Keamanan -->
+<div class="security-card">
+
+    <h4 class="fw-bold mb-3">🔐 Sistem Keamanan Data</h4>
+
+    <p>
+        Data mahasiswa dienkripsi menggunakan algoritma Stream XOR
+        sebelum disimpan ke database MySQL.
+    </p>
+
+    <p class="mb-0">
+        Ketika data ditampilkan, sistem melakukan proses dekripsi
+        sehingga informasi dapat dibaca kembali dalam bentuk aslinya.
+    </p>
+
+</div>
+
+{% endblock %}
